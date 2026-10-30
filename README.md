@@ -12,6 +12,8 @@ Embedded LDAP plugin ready to use with default configuration
 
 This an embedded LDAP server, started within the API container and load a customizable LDIF import. This is the more simple way to get started with LDAP.
 
+The directory lives in memory and is imported again from the LDIF at each start, so the changes made through Ligoj do not survive a restart. For the same reason, this plugin forgets the database copy of the identity data of its node at each start (see [plugin-id-ldap](https://github.com/ligoj/plugin-id-ldap)): the first access after a restart reads the embedded directory, not the copy of the previous run.
+
 Dev section :
 When you use load plugin from your IDE and not from the `.ligoj` home, you must complete the classpath with the transitive dependencies Maven add and may not be in the classpath. Either add `plugin-id-ldap-embedded` in the `pom.xml` of the `app-api` project, either add these libraries :
 - org/springframework/security/spring-security-ldap/5.0.0.RELEASE/spring-security-ldap-5.0.0.RELEASE.jar
